@@ -263,7 +263,7 @@ export const useAppStore = create<AppStore>()(
     }),
     {
       // The key is unchanged so data saved by earlier versions still loads.
-      name: 'home-storage-planner-v3',
+      name: 'home-storage-planner-v4',
       version: SCHEMA_VERSION,
       storage: createJSONStorage<PersistedShape>(() => safeStorage),
       partialize: (state): PersistedShape => ({

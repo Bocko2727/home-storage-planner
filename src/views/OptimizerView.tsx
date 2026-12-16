@@ -63,8 +63,8 @@ export default function OptimizerView() {
     [rooms],
   );
 
-  const measured = entries.filter((e) => parseDims(e.dimensions));
-  const unmeasured = entries.filter((e) => !parseDims(e.dimensions));
+  const measured = useMemo(() => entries.filter((e) => parseDims(e.dimensions)), [entries]);
+  const unmeasured = useMemo(() => entries.filter((e) => !parseDims(e.dimensions)), [entries]);
 
   useEffect(() => {
     if (initialised.current) return;

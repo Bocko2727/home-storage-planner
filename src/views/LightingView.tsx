@@ -1,18 +1,17 @@
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Lightbulb, Plus, Trash2, Check, Moon } from 'lucide-react';
 import { useAppStore } from '../store/useAppStore';
 import { LIGHTING_CATALOG } from '../data/catalog';
-import { isOwnedLighting, parseKelvin, recommendFor, type LightRec } from '../lib/lighting';
+import { analyzeLighting, isOwnedLighting, parseKelvin, type LightRec } from '../lib/lighting';
 
 function KelvinChip({ kelvin }: { kelvin: number | null }) {
   if (!kelvin) return null;
   const warm = kelvin === 2700;
   return (
     <span
-      className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-display font-semibold tabular-nums shrink-0"
-      style={warm ? { background: '#FFFBEB', color: '#92400E', border: '1px solid #FDE68A' } : { background: '#EFF6FF', color: '#1E40AF', border: '1px solid #BFDBFE' }}
+      className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-display font-semibold tabular-nums shrink-0 ${warm ? 'kelvin-warm' : 'kelvin-cool'}`}
     >
       {kelvin}K · {warm ? 'топла' : 'неутрална'}
     </span>
@@ -25,23 +24,8 @@ export default function LightingView() {
   const [roomId, setRoomId] = useState('');
   const [kelvin, setKelvin] = useState<2700 | 4000>(2700);
 
-  const recs: LightRec[] = [];
-  const planned: { roomName: string; items: { key: string; furniture: string; comp: string; text: string }[] }[] = [];
-  for (const r of rooms) {
-    const items: { key: string; furniture: string; comp: string; text: string }[] = [];
-    for (const f of r.furniture) {
-      for (const c of f.compartments) {
-        if (c.lighting && c.lighting.trim()) {
-          items.push({ key: c.id, furniture: f.name, comp: c.name, text: c.lighting });
-        } else {
-          const rec = recommendFor(r.id, r.name, f.id, f.name, c);
-          if (rec) recs.push(rec);
-        }
-      }
-    }
-    if (items.length) planned.push({ roomName: r.name, items });
-  }
-  const plannedCount = planned.reduce((n, p) => n + p.items.filter((i) => !isOwnedLighting(i.text)).length, 0);
+  // Анализът върви само когато се променят данните, не при всяко пишене в полетата.
+  const { recs, planned, plannedCount } = useMemo(() => analyzeLighting(rooms), [rooms]);
 
   const roomName = (id: string) => rooms.find((r) => r.id === id)?.name || 'Без стая';
   const bedrooms = rooms.filter((r) => r.name.toLowerCase().includes('спалн'));
