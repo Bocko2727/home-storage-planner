@@ -69,9 +69,6 @@ export default function CompartmentCard({ roomId, furnitureId, comp, index, tota
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.04, duration: 0.3 }}
       className={`bg-card rounded-xl border border-border ${borderCls[comp.status]} overflow-hidden`}
     >
       {/* Header */}
@@ -174,7 +171,7 @@ export default function CompartmentCard({ roomId, furnitureId, comp, index, tota
               {field('organizers', '🛒 Органайзер')}
               {field('current', '📦 Сега')}
               {field('plan', '✅ План')}
-              {field('lighting', '💡 Осветление', 'напр. Магнитна LED лента 40 см с PIR сензор (4000K)')}
+              {field('lighting', 'Осветление', 'напр. Магнитна LED лента 40 см с PIR сензор (4000K)')}
               {editing && (
                 <div className="sm:col-span-2">
                   <label className="block text-[11px] font-display font-semibold text-muted uppercase tracking-wide mb-1">📝 Бележки</label>

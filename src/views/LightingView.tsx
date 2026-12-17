@@ -1,6 +1,5 @@
 
 import { useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
 import { Lightbulb, Plus, Trash2, Check, Moon } from 'lucide-react';
 import { useAppStore } from '../store/useAppStore';
 import { LIGHTING_CATALOG } from '../data/catalog';
@@ -56,7 +55,7 @@ export default function LightingView() {
             { label: 'Нови препоръки', value: recs.length },
           ].map((s) => (
             <div key={s.label} className="rounded-xl bg-surface border border-border p-3 text-center">
-              <div className="text-2xl font-display font-black text-foreground tabular-nums">{s.value}</div>
+              <div className="text-2xl font-display font-bold text-foreground tabular-nums">{s.value}</div>
               <div className="text-[10px] font-display font-semibold text-muted leading-tight">{s.label}</div>
             </div>
           ))}
@@ -156,7 +155,7 @@ export default function LightingView() {
         ) : (
           <div className="divide-y divide-border">
             {recs.map((rec) => (
-              <motion.div key={rec.compId} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-wrap items-start gap-3 px-4 py-3">
+              <div key={rec.compId} className="flex flex-wrap items-start gap-3 px-4 py-3">
                 <div className="flex-1 min-w-[200px]">
                   <p className="text-[11px] text-muted font-display">{rec.roomName} · {rec.furnitureName} · {rec.compName}</p>
                   <p className="text-sm font-display font-semibold text-foreground mt-0.5 break-words">{rec.text}</p>
@@ -169,7 +168,7 @@ export default function LightingView() {
                 >
                   <Check className="w-3.5 h-3.5" /> Приложи
                 </button>
-              </motion.div>
+              </div>
             ))}
           </div>
         )}

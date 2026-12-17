@@ -1,6 +1,5 @@
 
 import { useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
 import { ShoppingCart, Check, Ruler, Lightbulb, Download } from 'lucide-react';
 import { useAppStore } from '../store/useAppStore';
 import { isOwnedLighting, parseKelvin } from '../lib/lighting';
@@ -154,11 +153,8 @@ export default function ShoppingView() {
         const list = byGroup[g];
         if (list.length === 0) return null;
         return (
-          <motion.section
+          <section
             key={g}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             className="bg-card border border-border rounded-2xl shadow-card overflow-hidden"
           >
             <div className="px-4 py-3 bg-surface/60 border-b border-border flex items-center justify-between">
@@ -200,7 +196,7 @@ export default function ShoppingView() {
                 </div>
               ))}
             </div>
-          </motion.section>
+          </section>
         );
       })}
 

@@ -1,6 +1,5 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
 import { AlertTriangle, Box, RotateCw, Ruler } from 'lucide-react';
 import { useAppStore } from '../store/useAppStore';
 import { ORGANIZER_CATALOG } from '../data/catalog';
@@ -205,11 +204,8 @@ export default function OptimizerView() {
       </section>
 
       {space && (
-        <motion.section
+        <section
           key={(selected ? selected.compId : 'custom') + fmt(space.h) + fmt(space.w) + fmt(space.d)}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
           className="space-y-5"
         >
           {/* Volume */}
@@ -221,7 +217,7 @@ export default function OptimizerView() {
             ].map((s) => (
               <div key={s.label} className="bg-card border border-border rounded-xl shadow-card p-3 min-w-0">
                 <div className="text-[10px] font-display font-semibold text-muted leading-tight">{s.label}</div>
-                <div className="mt-1 font-display font-black text-foreground text-base sm:text-xl tabular-nums break-words">
+                <div className="mt-1 font-display font-bold text-foreground text-base sm:text-xl tabular-nums break-words">
                   {s.value} <span className="text-xs font-semibold text-muted">{s.unit}</span>
                 </div>
               </div>
@@ -344,20 +340,20 @@ export default function OptimizerView() {
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div className="rounded-xl bg-surface border border-border p-3">
                     <div className="text-[10px] font-display font-semibold text-muted">Побират се</div>
-                    <div className="font-display font-black text-lg text-foreground tabular-nums">{fit.count} бр.</div>
+                    <div className="font-display font-bold text-lg text-foreground tabular-nums">{fit.count} бр.</div>
                     <div className="text-[11px] text-muted font-display tabular-nums">{fit.rows} реда × {fit.cols} колони × {fit.layers} {fit.layers === 1 ? 'слой' : 'слоя'}</div>
                   </div>
                   <div className="rounded-xl bg-surface border border-border p-3">
                     <div className="text-[10px] font-display font-semibold text-muted">Остава по ширина</div>
-                    <div className="font-display font-black text-lg text-foreground tabular-nums">{fmt(fit.leftW)} см</div>
+                    <div className="font-display font-bold text-lg text-foreground tabular-nums">{fmt(fit.leftW)} см</div>
                   </div>
                   <div className="rounded-xl bg-surface border border-border p-3">
                     <div className="text-[10px] font-display font-semibold text-muted">Остава по дълбочина</div>
-                    <div className="font-display font-black text-lg text-foreground tabular-nums">{fmt(fit.leftD)} см</div>
+                    <div className="font-display font-bold text-lg text-foreground tabular-nums">{fmt(fit.leftD)} см</div>
                   </div>
                   <div className="rounded-xl bg-surface border border-border p-3">
                     <div className="text-[10px] font-display font-semibold text-muted">Остава по височина</div>
-                    <div className="font-display font-black text-lg text-foreground tabular-nums">{fmt(fit.leftH)} см</div>
+                    <div className="font-display font-bold text-lg text-foreground tabular-nums">{fmt(fit.leftH)} см</div>
                   </div>
                 </div>
               )}
@@ -370,7 +366,7 @@ export default function OptimizerView() {
               )}
             </div>
           )}
-        </motion.section>
+        </section>
       )}
 
       {!space && isCustomSpace && (

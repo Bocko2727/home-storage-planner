@@ -13,12 +13,12 @@ const ShoppingView = lazy(() => import('../views/ShoppingView'));
 const SearchView = lazy(() => import('../views/SearchView'));
 
 const TAB_TITLES: Record<string, string> = {
-  rooms: '🏠 Стаи и мебели',
-  optimizer: '📐 Оптимизатор на пространството',
-  lighting: '💡 Оптимизатор на осветлението',
-  plan: '🔄 План за преместване',
-  shopping: '🛒 За купуване',
-  search: '🔍 Търсене',
+  rooms: 'Стаи и мебели',
+  optimizer: 'Оптимизатор на пространството',
+  lighting: 'Оптимизатор на осветлението',
+  plan: 'План за преместване',
+  shopping: 'За купуване',
+  search: 'Търсене',
 };
 
 const VIEWS: Record<string, React.ComponentType> = {

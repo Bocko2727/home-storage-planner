@@ -31,7 +31,7 @@ export default function Sidebar() {
             <Package className="w-4 h-4 text-white" />
           </div>
           <div>
-            <div className="font-display font-black text-sm text-foreground leading-tight">Home Storage</div>
+            <div className="font-display font-bold text-sm text-foreground leading-tight">Home Storage</div>
             <div className="font-display text-[10px] text-muted">Planner</div>
           </div>
         </div>

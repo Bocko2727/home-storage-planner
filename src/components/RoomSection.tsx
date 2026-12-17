@@ -30,8 +30,6 @@ export default function RoomSection({ room }: Props) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
       className="rounded-2xl border border-border shadow-elevated bg-card overflow-hidden"
     >
       {/* Room header */}

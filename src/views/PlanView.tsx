@@ -1,6 +1,5 @@
 
 import { useMemo } from 'react';
-import { motion } from 'framer-motion';
 import { ArrowRight, AlertCircle } from 'lucide-react';
 import { useAppStore } from '../store/useAppStore';
 
@@ -70,15 +69,15 @@ export default function PlanView() {
       {/* Summary */}
       <div className="grid grid-cols-3 gap-3">
         <div className="bg-card border border-border rounded-xl p-3 text-center shadow-card">
-          <div className="text-2xl font-display font-black text-foreground tabular-nums">{totalActions}</div>
+          <div className="text-2xl font-display font-bold text-foreground tabular-nums">{totalActions}</div>
           <div className="text-[10px] font-display font-semibold text-muted mt-0.5">Общо действия</div>
         </div>
         <div className="bg-orange-50 border border-orange-200 rounded-xl p-3 text-center shadow-card">
-          <div className="text-2xl font-display font-black text-orange-800 tabular-nums">{highCount}</div>
+          <div className="text-2xl font-display font-bold text-orange-800 tabular-nums">{highCount}</div>
           <div className="text-[10px] font-display font-semibold text-orange-600 mt-0.5">За преместване</div>
         </div>
         <div className="bg-card border border-border rounded-xl p-3 text-center shadow-card">
-          <div className="text-2xl font-display font-black text-foreground tabular-nums">{Object.keys(byRoom).length}</div>
+          <div className="text-2xl font-display font-bold text-foreground tabular-nums">{Object.keys(byRoom).length}</div>
           <div className="text-[10px] font-display font-semibold text-muted mt-0.5">Стаи засегнати</div>
         </div>
       </div>
@@ -105,10 +104,8 @@ export default function PlanView() {
 
       {/* Actions by room */}
       {Object.entries(byRoom).map(([roomName, items]) => (
-        <motion.div
+        <div
           key={roomName}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
           className="bg-card border border-border rounded-2xl shadow-card overflow-hidden"
         >
           <div className="px-4 py-3 bg-surface/60 border-b border-border">
@@ -161,13 +158,12 @@ export default function PlanView() {
               );
             })}
           </div>
-        </motion.div>
+        </div>
       ))}
 
       {actions.length === 0 && (
         <div className="bg-surface border border-dashed border-border rounded-2xl p-10 text-center">
-          <div className="text-4xl mb-3">🎉</div>
-          <h3 className="font-display font-bold text-base text-foreground">Всичко е готово!</h3>
+          <h3 className="font-display font-bold text-base text-foreground">Всичко е готово</h3>
           <p className="text-sm text-muted mt-1 font-sans">Всички отделения са организирани.</p>
         </div>
       )}

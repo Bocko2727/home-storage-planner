@@ -3,7 +3,6 @@
 
 import { useCallback, useMemo, useState, useSyncExternalStore } from 'react';
 import { Plus, Download, Upload, RotateCcw, AlertTriangle } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { useAppStore } from '../store/useAppStore';
 import RoomSection from '../components/RoomSection';
 import { buildMarkdown, downloadText } from '../lib/backup';
@@ -80,20 +79,17 @@ export default function RoomsView() {
       {/* Stats bar */}
       <div className="grid grid-cols-3 gap-3">
         {[
-          { label: 'Неизмерено', count: unsetCount, color: '#94A3B8', bg: 'var(--chip-bg)' },
-          { label: 'За подреждане', count: orderCount, color: '#92400E', bg: '#FFFBEB' },
-          { label: 'Готово', count: doneCount, color: '#065F46', bg: '#ECFDF5' },
-        ].map(({ label, count, color, bg }) => (
-          <motion.div
-            key={label}
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="rounded-xl p-3 text-center shadow-card"
-            style={{ background: bg, border: `1px solid ${color}30` }}
+          { id: 'unset', label: 'Неизмерено', count: unsetCount, color: '#94A3B8' },
+          { id: 'order', label: 'За подреждане', count: orderCount, color: '#92400E' },
+          { id: 'done', label: 'Готово', count: doneCount, color: '#065F46' },
+        ].map(({ id, label, count, color }) => (
+          <div
+            key={id}
+            className={'rounded-xl p-3 text-center shadow-card status-' + id}
           >
-            <div className="text-2xl font-display font-black tabular-nums" style={{ color }}>{count}</div>
-            <div className="text-[10px] font-display font-semibold mt-0.5" style={{ color }}>{label}</div>
-          </motion.div>
+            <div className="text-2xl font-display font-bold tabular-nums" style={{ color }}>{count}</div>
+            <div className="text-[11px] font-display font-semibold mt-0.5">{label}</div>
+          </div>
         ))}
       </div>
 
@@ -170,9 +166,7 @@ export default function RoomsView() {
 
       {/* Add room panel */}
       {showAddRoom && (
-        <motion.div
-          initial={{ opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
+        <div
           className="bg-card border border-border rounded-2xl p-4 shadow-elevated"
         >
           <h3 className="font-display font-bold text-sm text-foreground mb-3">Добави стая</h3>
@@ -208,7 +202,7 @@ export default function RoomsView() {
               Добави
             </button>
           </div>
-        </motion.div>
+        </div>
       )}
 
       {/* Rooms */}
