@@ -5,6 +5,7 @@
 
 /* Semantic tokens — flip in dark mode */
 :root {
+  --chip-bg: #f1f5f9;
   --card: #ffffff;
   --surface: #f8fafc;
   --foreground: #0f172a;
@@ -12,6 +13,7 @@
   --line: #e2e8f0;
 }
 .dark {
+  --chip-bg: #1e293b;
   --card: #131c2e;
   --surface: #0b1220;
   --foreground: #e2e8f0;
@@ -149,7 +151,11 @@ h1,h2,h3,h4,h5,h6 { font-family: var(--font-display); }
   white-space: nowrap;
   font-family: var(--font-display);
   pointer-events: none;
-  z-index: 999;
+  z-index: 9999;
+}
+/* Touch devices: no hover, tooltips only overlap the fixed nav — hide them. */
+@media (hover: none) {
+  [data-tooltip]:hover::after { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

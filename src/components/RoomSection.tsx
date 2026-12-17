@@ -36,15 +36,14 @@ export default function RoomSection({ room }: Props) {
     >
       {/* Room header */}
       <div
-        className="flex items-center gap-3 px-5 py-4 cursor-pointer select-none"
-        style={{ background: '#F8FAFC' }}
+        className="flex items-center gap-3 px-5 py-4 cursor-pointer select-none bg-surface"
         onClick={() => toggleRoomCollapsed(room.id)}
       >
         <span className="text-2xl">{room.emoji}</span>
         <div className="flex-1 min-w-0">
           <h2 className="font-display font-bold text-base text-foreground">{room.name}</h2>
           <p className="text-xs text-muted mt-0.5">
-            {room.furniture.length} мебела · {total} отделения · {doneCount}/{total} готови
+            {room.furniture.length} {room.furniture.length === 1 ? 'мебел' : room.furniture.length < 5 ? 'мебела' : 'мебели'} · {total} отделения · {doneCount}/{total} готови
           </p>
         </div>
         {/* Mini progress */}
@@ -97,7 +96,7 @@ export default function RoomSection({ room }: Props) {
                   <input
                     autoFocus
                     className="input-base flex-1"
-                    placeholder="Наименование на мебелта..."
+                    placeholder="Наименование на мебела..."
                     value={newFurnitureName}
                     onChange={(e) => setNewFurnitureName(e.currentTarget.value)}
                     onKeyDown={(e) => { if (e.key === 'Enter') handleAddFurniture(); if (e.key === 'Escape') setAddingFurniture(false); }}

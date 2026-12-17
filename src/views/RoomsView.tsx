@@ -80,7 +80,7 @@ export default function RoomsView() {
       {/* Stats bar */}
       <div className="grid grid-cols-3 gap-3">
         {[
-          { label: 'Неизмерено', count: unsetCount, color: '#94A3B8', bg: '#F1F5F9' },
+          { label: 'Неизмерено', count: unsetCount, color: '#94A3B8', bg: 'var(--chip-bg)' },
           { label: 'За подреждане', count: orderCount, color: '#92400E', bg: '#FFFBEB' },
           { label: 'Готово', count: doneCount, color: '#065F46', bg: '#ECFDF5' },
         ].map(({ label, count, color, bg }) => (

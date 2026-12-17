@@ -18,13 +18,13 @@ const statusTextColor: Record<string, string> = {
 };
 
 function getLayout(hint: string, count: number, statuses: string[]): React.ReactNode {
-  const color = (i: number) => statuses[i] ? statusColor[statuses[i]] : '#F1F5F9';
+  const color = (i: number) => statuses[i] ? statusColor[statuses[i]] : 'var(--chip-bg)';
   const tcolor = (i: number) => statuses[i] ? statusTextColor[statuses[i]] : '#94A3B8';
 
   const cell = (i: number, label: string, style?: React.CSSProperties) => (
     <div
       key={i}
-      style={{ background: color(i), color: tcolor(i), border: '1px solid rgba(0,0,0,0.08)', ...style }}
+      style={{ background: color(i), color: tcolor(i), border: '1px solid var(--line)', ...style }}
       className="rounded flex items-center justify-center text-[9px] font-display font-semibold text-center p-1 leading-tight"
       title={label}
     >
@@ -54,7 +54,7 @@ function getLayout(hint: string, count: number, statuses: string[]): React.React
   if (hint.includes('large-deep-chest')) {
     return (
       <div className="flex flex-col gap-1 w-full">
-        <div style={{ height: 16, background: '#E2E8F0', borderRadius: 4, border: '1px solid rgba(0,0,0,0.08)' }} />
+        <div style={{ height: 16, background: '#E2E8F0', borderRadius: 4, border: '1px solid var(--line)' }} />
         {cell(0, 'Основно корито', { height: 60 })}
       </div>
     );
@@ -96,7 +96,7 @@ function getLayout(hint: string, count: number, statuses: string[]): React.React
   if (hint.includes('open-niche') && hint.includes('bottom-drawer')) {
     return (
       <div className="flex flex-col gap-1 w-full">
-        <div style={{ height: 14, background: '#F1F5F9', borderRadius: 4, border: '1px solid rgba(0,0,0,0.08)' }} />
+        <div style={{ height: 14, background: 'var(--chip-bg)', borderRadius: 4, border: '1px solid var(--line)' }} />
         {cell(0, 'Ниша', { height: 36 })}
         {cell(1, 'Чекмедже', { height: 22 })}
       </div>
